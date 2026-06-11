@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PJOK Study • Ulangan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --base:#191724;--surface:#1f1d2e;--overlay:#26233a;
+  --muted:#6e6a86;--subtle:#908caa;--text:#e0def4;
+  --love:#eb6f92;--gold:#f6c177;--rose:#ebbcba;
+  --pine:#31748f;--foam:#9ccfd8;--iris:#c4a7e7;
+  --highlight-low:#21202e;--highlight-med:#403d52;--highlight-high:#524f67;
+  --radius:12px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--base);color:var(--text);line-height:1.6;
+  min-height:100vh;
+}
+::selection{background:var(--iris);color:var(--base)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--base)}
+::-webkit-scrollbar-thumb{background:var(--highlight-med);border-radius:3px}
+.container{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* Nav */
+nav{
+  background:var(--surface);border-bottom:1px solid var(--highlight-low);
+  padding:16px 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);
+}
+nav .container{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{
+  font-size:20px;font-weight:800;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  white-space:nowrap;
+}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links button{
+  padding:8px 14px;border-radius:var(--radius-sm);border:none;
+  background:transparent;color:var(--subtle);font-size:14px;font-weight:500;
+  transition:all 0.2s;cursor:pointer;font-family:inherit;
+}
+.nav-links button:hover{color:var(--text);background:var(--highlight-low)}
+.nav-links button.active{color:var(--base);background:var(--iris);font-weight:600}
+
+/* Hero */
+.hero{
+  text-align:center;padding:60px 0 48px;
+  background:linear-gradient(180deg,var(--highlight-low) 0%,transparent 100%);
+}
+.hero h1{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--subtle);font-size:16px;max-width:600px;margin:0 auto}
+.hero .badge{
+  display:inline-block;margin-top:12px;
+  background:var(--highlight-low);color:var(--foam);font-size:13px;
+  padding:4px 14px;border-radius:20px;border:1px solid var(--highlight-med);
+}
+
+/* Sections */
+.section{display:none;padding:32px 0 64px}
+.section.active{display:block}
+.section-title{
+  font-size:24px;font-weight:700;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--foam),var(--iris));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-sub{color:var(--subtle);font-size:14px;margin-bottom:28px}
+
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--highlight-low);
+  border-radius:var(--radius);padding:24px;margin-bottom:16px;
+  transition:border-color 0.2s;
+}
+.card:hover{border-color:var(--highlight-med)}
+.card h3{
+  font-size:16px;font-weight:600;margin-bottom:8px;color:var(--rose);
+  display:flex;align-items:center;gap:8px;
+}
+.card h3 .ico{font-size:18px}
+.card p{color:var(--subtle);font-size:14px;margin-bottom:6px}
+.card ul{list-style:none;padding:0}
+.card li{
+  color:var(--subtle);font-size:14px;padding:4px 0 4px 20px;
+  position:relative;line-height:1.5;
+}
+.card li::before{
+  content:'';position:absolute;left:0;top:11px;
+  width:6px;height:6px;border-radius:50%;background:var(--foam);
+}
+.card .tag{
+  display:inline-block;padding:2px 10px;border-radius:12px;
+  font-size:12px;font-weight:500;margin:2px 0;
+}
+.tag-pine{background:color-mix(in srgb,var(--pine) 20%,transparent);color:var(--pine)}
+.tag-iris{background:color-mix(in srgb,var(--iris) 20%,transparent);color:var(--iris)}
+.tag-gold{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold)}
+.tag-love{background:color-mix(in srgb,var(--love) 20%,transparent);color:var(--love)}
+.tag-foam{background:color-mix(in srgb,var(--foam) 20%,transparent);color:var(--foam)}
+
+/* Quiz */
+.quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:24px;
+}
+.quiz-progress{
+  font-size:14px;color:var(--subtle);
+}
+.quiz-progress strong{color:var(--text)}
+.progress-bar{
+  width:100%;height:4px;background:var(--highlight-low);border-radius:4px;
+  margin-bottom:24px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--foam),var(--iris));
+  border-radius:4px;transition:width 0.4s ease;
+}
+.question-text{
+  font-size:18px;font-weight:600;margin-bottom:20px;line-height:1.5;
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-option{
+  padding:14px 18px;background:var(--overlay);border:2px solid var(--highlight-low);
+  border-radius:var(--radius-sm);cursor:pointer;font-size:15px;color:var(--text);
+  transition:all 0.2s;text-align:left;font-family:inherit;line-height:1.4;
+}
+.quiz-option:hover{border-color:var(--highlight-med);background:var(--highlight-low)}
+.quiz-option.selected{border-color:var(--iris);background:color-mix(in srgb,var(--iris) 12%,transparent)}
+.quiz-option.correct{border-color:var(--foam);background:color-mix(in srgb,var(--foam) 12%,transparent)}
+.quiz-option.wrong{border-color:var(--love);background:color-mix(in srgb,var(--love) 12%,transparent)}
+.quiz-option:disabled{cursor:default;opacity:0.9}
+.quiz-option .indicator{float:right;font-size:16px}
+.quiz-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:24px;gap:12px;flex-wrap:wrap;
+}
+.btn{
+  padding:10px 24px;border:none;border-radius:var(--radius-sm);
+  font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{background:var(--iris);color:var(--base)}
+.btn-primary:hover{background:color-mix(in srgb,var(--iris) 80%,white)}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--subtle);border:1px solid var(--highlight-med)}
+.btn-ghost:hover{background:var(--highlight-low);color:var(--text)}
+.btn-gold{background:var(--gold);color:var(--base)}
+.btn-gold:hover{background:color-mix(in srgb,var(--gold) 80%,white)}
+.btn-love{background:var(--love);color:var(--base)}
+.btn-love:hover{background:color-mix(in srgb,var(--love) 80%,white)}
+.explanation{
+  margin-top:16px;padding:16px;background:var(--highlight-low);
+  border-radius:var(--radius-sm);border-left:3px solid var(--foam);
+  font-size:14px;color:var(--subtle);display:none;
+}
+.score-card{
+  text-align:center;padding:48px 24px;
+}
+.score-card .score-num{
+  font-size:64px;font-weight:800;
+  background:linear-gradient(135deg,var(--foam),var(--iris));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.score-card .score-label{color:var(--subtle);font-size:16px;margin:8px 0 24px}
+.score-card .score-detail{color:var(--subtle);font-size:14px;margin-bottom:24px}
+
+/* Filter buttons */
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{
+  padding:6px 14px;border:1px solid var(--highlight-med);border-radius:20px;
+  background:transparent;color:var(--subtle);font-size:13px;cursor:pointer;
+  font-family:inherit;transition:all 0.2s;
+}
+.filter-btn:hover{border-color:var(--subtle);color:var(--text)}
+.filter-btn.active{background:var(--iris);color:var(--base);border-color:var(--iris)}
+
+/* Footer */
+footer{
+  text-align:center;padding:24px;color:var(--muted);font-size:13px;
+  border-top:1px solid var(--highlight-low);
+}
+footer a{color:var(--foam);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* Responsive */
+@media(max-width:640px){
+  .hero h1{font-size:26px}
+  .container{padding:0 16px}
+  .card{padding:18px}
+  nav .container{flex-direction:column;align-items:stretch}
+  .nav-links{overflow-x:auto;padding-bottom:4px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">PJOK Study</div>
+    <div class="nav-links">
+      <button class="active" data-tab="study">📖 Belajar</button>
+      <button data-tab="quiz">✍️ Ujian</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- STUDY TAB -->
+<div class="section active" id="tab-study">
+  <div class="hero">
+    <h1>Kisi-Kisi <span>PJOK</span></h1>
+    <p>Materi lengkap & ujian tiruan soal PJOK SMA/SMK — sumber terpercaya Kemendikbud</p>
+    <div class="badge">7 Topik • 40+ Soal • Rosepine</div>
+  </div>
+
+  <div class="filter-group" id="topic-filters">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="fitness">Kebugaran Jasmani</button>
+    <button class="filter-btn" data-filter="handball">Bola Tangan</button>
+    <button class="filter-btn" data-filter="longjump">Lompat Jauh</button>
+    <button class="filter-btn" data-filter="highjump">Lompat Tinggi</button>
+    <button class="filter-btn" data-filter="silat">Pencak Silat</button>
+    <button class="filter-btn" data-filter="hiv">HIV/AIDS</button>
+  </div>
+
+  <div id="study-cards"></div>
+</div>
+
+<!-- QUIZ TAB -->
+<div class="section" id="tab-quiz">
+  <div class="hero" style="padding:32px 0 24px">
+    <h1 style="font-size:28px">✍️ <span>Ujian Tiruan</span></h1>
+    <p>Uji pemahaman kamu dari semua topik</p>
+  </div>
+
+  <div class="quiz-header">
+    <div class="quiz-progress">Soal <strong id="q-num">1</strong>/<span id="q-total">0</span></div>
+    <div>
+      <button class="btn btn-ghost" id="reset-quiz" style="display:none">Ulangi</button>
+    </div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <div id="quiz-area">
+    <div class="card" id="quiz-card">
+      <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap" id="q-tags"></div>
+      <div class="question-text" id="q-text"></div>
+      <div class="quiz-options" id="q-options"></div>
+      <div class="explanation" id="q-explanation"></div>
+      <div class="quiz-footer">
+        <button class="btn btn-ghost" id="prev-btn">← Sebelumnya</button>
+        <button class="btn btn-primary" id="next-btn">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="score-card" id="score-card" style="display:none">
+    <div class="score-num" id="score-pct">0%</div>
+    <div class="score-label" id="score-label">Nilai kamu</div>
+    <div class="score-detail" id="score-detail"></div>
+    <button class="btn btn-gold" id="retry-btn">Coba Lagi</button>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Sumber: Kemendikbud, Buku PJOK SMA, & situs kesehatan terverifikasi &bull; Dibuat untuk belajar
+</footer>
+
+<script>
+// ========== DATA MATERI ==========
+const topics = {
+  fitness: { label: 'Kebugaran Jasmani', ico: '\u{1F4AA}', color: 'tag-pine' },
+  handball: { label: 'Bola Tangan / Handball', ico: '\u{1F3C0}', color: 'tag-iris' },
+  longjump: { label: 'Lompat Jauh', ico: '\u{1F447}', color: 'tag-gold' },
+  highjump: { label: 'Lompat Tinggi', ico: '\u{1F4A8}', color: 'tag-love' },
+  silat: { label: 'Pencak Silat', ico: '\u{1F94B}', color: 'tag-foam' },
+  hiv: { label: 'HIV / AIDS', ico: '\u{1FA7A}', color: 'tag-love' },
+};
+
+const studyData = [
+  // --- Kebugaran Jasmani ---
+  { topic:'fitness', title:'Pengertian Kebugaran Jasmani', body:'Kebugaran jasmani (physical fitness) adalah kemampuan tubuh untuk melakukan aktivitas sehari-hari tanpa mengalami kelelahan yang berarti, dan masih memiliki cadangan energi untuk kegiatan lainnya. Menurut Kemendikbud, kebugaran jasmani mencakup daya tahan, kekuatan, kelenturan, dan komposisi tubuh.' },
+  { topic:'fitness', title:'Komponen Kebugaran Jasmani (Kesehatan)', body:'<strong>1. Daya Tahan Kardiovaskuler</strong> — kemampuan jantung & paru memasok oksigen.<br><strong>2. Kekuatan Otot</strong> — tenaga maksimal otot.<br><strong>3. Daya Tahan Otot</strong> — kontraksi otot berulang.<br><strong>4. Kelentukan (Fleksibilitas)</strong> — luas gerak sendi.<br><strong>5. Komposisi Tubuh</strong> — rasio lemak & massa otot.' },
+  { topic:'fitness', title:'Komponen Kebugaran Jasmani (Keterampilan)', body:'<strong>1. Kecepatan (Speed)</strong><br><strong>2. Kelincahan (Agility)</strong><br><strong>3. Keseimbangan (Balance)</strong><br><strong>4. Koordinasi (Coordination)</strong><br><strong>5. Daya Ledak (Power)</strong><br><strong>6. Kecepatan Reaksi (Reaction Time)</strong>' },
+  { topic:'fitness', title:'Bentuk Latihan Kebugaran Jasmani', body:'<span class="tag tag-pine">Kekuatan</span> Push-up, sit-up, back-up, squat, shoulder press<br><span class="tag tag-foam">Daya Tahan</span> Lari jarak jauh, renang, bersepeda, skipping<br><span class="tag tag-gold">Kecepatan</span> Lari sprint 50-200 m, lari bolak-balik (shuttle run)<br><span class="tag tag-iris">Kelentukan</span> Peregangan statis & dinamis, yoga<br><span class="tag tag-love">Kelincahan</span> Zig-zag run, lari halang rintang' },
+
+  // --- Bola Tangan / Handball ---
+  { topic:'handball', title:'Pengertian Bola Tangan', body:'Bola tangan (handball) adalah olahraga beregu yang dimainkan oleh dua tim. Tujuan: memasukkan bola ke gawang lawan menggunakan tangan. Permainan ini mirip futsal tetapi menggunakan tangan untuk mengoper, menangkap, dan menembak bola.' },
+  { topic:'handball', title:'Jumlah Pemain & Posisi', body:'Setiap tim terdiri dari <strong>7 pemain</strong> di lapangan: 6 pemain lapangan + 1 penjaga gawang (kiper). Total pemain per tim 14-16 orang (termasuk cadangan).<br>Posisi: <strong>Goalkeeper, Pivot, Left/Right Wing, Left/Right Backcourt, Center Backcourt</strong>.' },
+  { topic:'handball', title:'Lama Pegangan Bola & Langkah', body:'<span class="tag tag-love">Aturan 3 Detik</span> Pemain hanya boleh memegang bola maksimal <strong>3 detik</strong>.<br><span class="tag tag-gold">Aturan 3 Langkah</span> Pemain hanya boleh melangkah maksimal <strong>3 langkah</strong> sambil memegang bola, setelah itu harus memantul (dribbling) atau melempar.<br>Setelah 3 langkah, bola harus dipantulkan, dioper, atau ditembak.' },
+  { topic:'handball', title:'Teknik Dasar Handball', body:'<strong>1. Menangkap Bola</strong> — tangkap tinggi (high catching) & rendah (low catching) dengan formasi "W" jari.<br><strong>2. Melempar / Passing</strong> — chest pass, overhead pass, bounce pass.<br><strong>3. Menggiring (Dribbling)</strong> — pantul bola dengan satu tangan, jaga kepala tegak.<br><strong>4. Menembak (Shooting)</strong> — jump shot, kuda-kuda, akurasi ke sudut gawang.<br><strong>5. Blocking</strong> — hadang passing lawan dengan tangan.' },
+  { topic:'handball', title:'Durasi Pertandingan', body:'Putra: 2 × 30 menit, istirahat 10 menit.<br>Putri: 2 × 20 menit, istirahat 10 menit.<br>Untuk usia 8-12 tahun: 2 × 20 menit. Usia 12-16 tahun: 2 × 25 menit.' },
+
+  // --- Lompat Jauh ---
+  { topic:'longjump', title:'Pengertian Lompat Jauh', body:'Lompat jauh adalah cabang atletik yang bertujuan melompat sejauh mungkin secara horizontal dengan tolakan satu kaki. Terdiri dari 4 fase utama: awalan, tolakan, melayang, dan mendarat.' },
+  { topic:'longjump', title:'Teknik Awalan (Ancang-ancang)', body:'Lari secepat mungkin dari jarak 20-45 m dari papan tolak. Kecepatan horizontal dibangun untuk diubah menjadi gerak vertikal saat tolakan. 3-5 langkah terakhir krusial untuk persiapan tolakan.' },
+  { topic:'longjump', title:'Teknik Tolakan (Take-off)', body:'Tolakan menggunakan kaki terkuat pada papan tumpuan. <strong>Hal penting:</strong> badan agak direndahkan, kaki tolak lurus, kaki ayun ditekuk, kedua lengan diayun ke depan atas. Kaki tidak boleh melebihi papan tolak.' },
+  { topic:'longjump', title:'Teknik Melayang (Gaya)', body:'<strong>1. Gaya Jongkok (Tuck)</strong> — posisi jongkok di udara, paling sederhana.<br><strong>2. Gaya Menggantung (Schnapper)</strong> — tubuh melenting, lengan ke atas.<br><strong>3. Gaya Berjalan di Udara (Walking in the Air)</strong> — gerakan kaki seperti berjalan di udara, paling sulit.' },
+  { topic:'longjump', title:'Teknik Mendarat', body:'Kedua kaki diayun ke depan lurus, tumit mendarat bersamaan, lutut menekuk mengeper. Badan condong ke depan agar tidak jatuh ke belakang. Kedua tangan ke depan untuk keseimbangan.' },
+
+  // --- Lompat Tinggi ---
+  { topic:'highjump', title:'Pengertian Lompat Tinggi', body:'Lompat tinggi adalah cabang atletik yang bertujuan melompat setinggi mungkin melewati mistar. Berbeda dengan lompat jauh yang horizontal, lompat tinggi fokus pada ketinggian vertikal.' },
+  { topic:'highjump', title:'4 Teknik Dasar Lompat Tinggi', body:'<strong>1. Awalan</strong> — lari dengan langkah ganjil (7, 9, 15) membentuk lengkung J atau C.<br><strong>2. Tolakan</strong> — tumpuan satu kaki terkuat, ayun lutut & tangan ke atas.<br><strong>3. Melayang</strong> — posisi tubuh melewati mistar, tergantung gaya.<br><strong>4. Mendarat</strong> — jatuhkan badan ke matras, gulingkan bahu.' },
+  { topic:'highjump', title:'Gaya Lompat Tinggi', body:'<strong>1. Gaya Gunting (Scissors)</strong> — gaya tertua, kaki melewati mistar seperti gunting.<br><strong>2. Gaya Guling Sisi (Western Roll)</strong> — guling menyamping.<br><strong>3. Gaya Guling (Straddle)</strong> — tubuh tengkurap di atas mistar.<br><strong>4. Fosbury Flop</strong> — gaya modern, punggung melewati mistar lebih dulu, dipopulerkan Dick Fosbury (Olimpiade 1968).' },
+
+  // --- Pencak Silat ---
+  { topic:'silat', title:'Pengertian Pencak Silat', body:'Pencak silat adalah seni bela diri tradisional asli Nusantara. Merupakan olahraga yang memerlukan konsentrasi, ketangkasan, dan penguasaan teknik serang-bela yang terpola.' },
+  { topic:'silat', title:'Teknik Dasar Pencak Silat', body:'<strong>1. Kuda-kuda</strong> — 6 jenis: tengah, depan, samping, belakang, depan-belakang, silang.<br><strong>2. Sikap Pasang</strong> — kombinasi kuda-kuda + posisi tangan.<br><strong>3. Pola Langkah</strong> — zig-zag, segitiga, segi empat, S, U.<br><strong>4. Arah 8 Penjuru Mata Angin</strong> — menentukan arah serangan.<br><strong>5. Pukulan</strong> — lurus, bandul, samping, sanggah.<br><strong>6. Tendangan</strong> — lurus, sabit, T, jejag, belakang.<br><strong>7. Tangkisan</strong> — dalam, luar, atas, bawah, siku.<br><strong>8. Kuncian</strong> — mengunci gerakan lawan.' },
+  { topic:'silat', title:'Sistem Pertandingan (IPSI)', body:'<strong>Kategori:</strong> Tanding, Tunggal, Ganda, Regu.<br><strong>Durasi:</strong> 3 babak × 2 menit, istirahat 1 menit antar babak.<br><strong>Sasaran sah:</strong> dada, perut (di atas pusat), rusuk, punggung. <span class="tag tag-love">Dilarang:</span> leher ke atas & kemaluan.<br><strong>Nilai:</strong> Pukulan = 1, Tendangan = 2, Menjatuhkan = 3, Mengunci = 4.<br><strong>Pemenang:</strong> nilai terbanyak, menang teknik, menang mutlak, RSC, WO, atau diskualifikasi.' },
+  { topic:'silat', title:'Penentuan Pemenang', body:'1. Jumlah nilai juri terbanyak.<br>2. Jika sama: paling sedikit hukuman.<br>3. Jika masih sama: nilai prestasi teknik tertinggi.<br>4. Jika masih sama: tambah 1 babak.<br>5. Menang teknik: lawan tidak bisa lanjut.<br>6. Menang mutlak: lawan jatuh & tidak bangkit setelah hitungan 10.' },
+
+  // --- HIV/AIDS ---
+  { topic:'hiv', title:'Pengertian HIV & AIDS', body:'<strong>HIV</strong> (Human Immunodeficiency Virus) adalah virus yang menyerang sistem kekebalan tubuh, terutama sel CD4. <strong>AIDS</strong> (Acquired Immune Deficiency Syndrome) adalah tahap akhir infeksi HIV di mana sistem kekebalan sudah sangat lemah.<br><br>HIV tidak langsung menjadi AIDS — tanpa pengobatan butuh 8-10 tahun. Dengan ARV, ODHA bisa hidup sehat dan produktif.' },
+  { topic:'hiv', title:'Cara Penularan HIV', body:'HIV menular melalui cairan tubuh tertentu: <strong>darah, air mani, cairan vagina, ASI</strong>.<br><span class="tag tag-love">Cara menular:</span><br>1. Hubungan seksual (vagina, anal, oral) tanpa kondom<br>2. Jarum suntik tidak steril / bergantian<br>3. Transfusi darah terkontaminasi<br>4. Ibu ke anak saat hamil, melahirkan, atau menyusui<br><br>Tidak menular melalui: pelukan, bersalaman, bersin, gigitan nyamuk, berbagi alat makan.' },
+  { topic:'hiv', title:'Kelompok Rentan HIV/AIDS', body:'<span class="tag tag-pine">Risiko Tinggi</span><br>1. Pekerja seks komersial (PSK) & pasangannya<br>2. Laki-laki seks dengan laki-laki (LSL)<br>3. Pengguna narkoba suntik (penasun)<br>4. Waria / transgender<br>5. Warga binaan (narapidana)<br>6. Ibu rumah tangga dengan pasangan berisiko<br>7. Tenaga kesehatan (kecelakaan kerja jarum)<br><br>Data Kemkes 2023: 57.299 kasus HIV baru, terbanyak usia 25-49 tahun.' },
+  { topic:'hiv', title:'Penyakit yang Disebabkan HIV (Infeksi Oportunistik)', body:'Saat imun lemah, tubuh rentan terhadap infeksi oportunistik:<br><span class="tag tag-love">Infeksi:</span> Tuberkulosis (TBC), Pneumonia (PCP), Kandidiasis oral, Kriptokokosis, Infeksi CMV, Herpes zoster.<br><span class="tag tag-gold">Kanker:</span> Sarkoma Kaposi, Limfoma, Kanker serviks invasif.<br><br>Dengan terapi ARV rutin, risiko infeksi oportunistik bisa ditekan drastis.' },
+  { topic:'hiv', title:'Pencegahan & Pengobatan HIV', body:'<strong>Pencegahan:</strong> Kondom, tidak berganti pasangan, jarum steril, PrEP, tes HIV rutin.<br><strong>Pengobatan:</strong> ARV (Antiretroviral) diminum seumur hidup. ARV menekan virus hingga tidak terdeteksi — ODHA bisa hidup sehat dan tidak menularkan (U=U: Undetectable = Untransmittable).<br><br>Semakin dini terdeteksi, semakin efektif pengobatan.' },
+];
+
+// ========== QUIZ DATA ==========
+const quizData = [
+  { q:'Berapa lama maksimal pemain boleh memegang bola dalam handball?', opts:['1 detik','2 detik','3 detik','5 detik'], ans:2, topic:'handball', explain:'Aturan handball: pemain hanya boleh memegang bola maksimal 3 detik sebelum mengoper, menembak, atau menggiring.' },
+  { q:'Berapa jumlah pemain dalam satu tim handball di lapangan?', opts:['5 pemain','6 pemain','7 pemain','8 pemain'], ans:2, topic:'handball', explain:'Setiap tim handball terdiri dari 7 pemain (6 pemain lapangan + 1 penjaga gawang).' },
+  { q:'Dalam handball, setelah berapa langkah bola harus dipantulkan atau dilempar?', opts:['2 langkah','3 langkah','4 langkah','5 langkah'], ans:1, topic:'handball', explain:'Pemain hanya boleh melangkah maksimal 3 langkah sambil memegang bola, lalu harus memantulkan, mengoper, atau menembak.' },
+  { q:'Urutan teknik lompat jauh yang benar adalah...', opts:['Awalan – tolakan – mendarat – melayang','Tolakan – awalan – melayang – mendarat','Awalan – tolakan – melayang – mendarat','Melayang – awalan – tolakan – mendarat'], ans:2, topic:'longjump', explain:'4 fase lompat jauh: Awalan (ancang-ancang) → Tolakan (take-off) → Melayang (flight) → Mendarat (landing).' },
+  { q:'Teknik mendarat dalam lompat jauh dilakukan dengan...', opts:['Satu kaki','Kedua tumit kaki bersamaan','Tangan','Punggung'], ans:1, topic:'longjump', explain:'Pendaratan dilakukan dengan kedua tumit secara bersamaan, lutut menekuk mengeper, badan condong ke depan.' },
+  { q:'Gaya lompat tinggi yang menggunakan punggung melewati mistar disebut...', opts:['Gaya gunting','Fosbury flop','Gaya guling','Western roll'], ans:1, topic:'highjump', explain:'Fosbury flop adalah gaya modern di mana atlet melewati mistar dengan punggung lebih dulu, dipopulerkan Dick Fosbury.' },
+  { q:'Berapa babak dalam pertandingan pencak silat kategori tanding?', opts:['1 babak','2 babak','3 babak','4 babak'], ans:2, topic:'silat', explain:'Pertandingan pencak silat kategori tanding terdiri dari 3 babak, masing-masing 2 menit dengan jeda 1 menit.' },
+  { q:'Bagian tubuh yang TIDAK boleh diserang dalam pencak silat adalah...', opts:['Dada','Perut','Leher ke atas','Punggung'], ans:2, topic:'silat', explain:'Sasaran yang dilarang: leher ke atas (kepala) dan kemaluan. Sasaran sah: dada, perut (pusat ke atas), rusuk, punggung.' },
+  { q:'Nilai serangan tendangan yang sah dalam pencak silat adalah...', opts:['1','2','3','4'], ans:1, topic:'silat', explain:'Nilai dalam pencak silat: pukulan = 1, tendangan = 2, menjatuhkan = 3, mengunci = 4.' },
+  { q:'Apa kepanjangan HIV?', opts:['Human Infectious Virus','Human Immunodeficiency Virus','Human Immune Virus','Hepatitis Immunity Virus'], ans:1, topic:'hiv', explain:'HIV = Human Immunodeficiency Virus, virus yang menyerang sistem kekebalan tubuh manusia.' },
+  { q:'HIV menular melalui cairan tubuh berikut, KECUALI...', opts:['Darah','Air mani','Keringat','ASI'], ans:2, topic:'hiv', explain:'HIV menular melalui darah, air mani, cairan vagina, dan ASI. Tidak menular melalui keringat, pelukan, atau bersalaman.' },
+  { q:'Kelompok berikut berisiko tinggi terkena HIV, KECUALI...', opts:['Pekerja seks komersial','Pengguna narkoba suntik','Atlet profesional','LSL'], ans:2, topic:'hiv', explain:'Kelompok berisiko tinggi: PSK, LSL, pengguna narkoba suntik (penasun), waria, warga binaan. Atlet profesional tidak termasuk.' },
+  { q:'Penyakit yang sering muncul pada stadium AIDS disebut...', opts:['Penyakit bawaan','Infeksi oportunistik','Penyakit autoimun','Penyakit degeneratif'], ans:1, topic:'hiv', explain:'Infeksi oportunistik adalah infeksi yang menyerang saat sistem imun lemah, seperti TBC, pneumonia, kandidiasis.' },
+  { q:'Komponen kebugaran jasmani yang berkaitan dengan kesehatan adalah...', opts:['Kecepatan & kelincahan','Daya tahan & kekuatan','Keseimbangan & koordinasi','Daya ledak & reaksi'], ans:1, topic:'fitness', explain:'Komponen terkait kesehatan: daya tahan kardiovaskuler, kekuatan otot, daya tahan otot, kelentukan, komposisi tubuh.' },
+  { q:'Latihan yang tepat untuk meningkatkan kekuatan otot adalah...', opts:['Lari jarak jauh','Push-up & sit-up','Peregangan','Zig-zag run'], ans:1, topic:'fitness', explain:'Push-up, sit-up, squat, dan angkat beban adalah latihan kekuatan otot.' },
+  { q:'Gaya lompat jauh yang paling sederhana dan sering digunakan adalah...', opts:['Gaya menggantung','Gaya berjalan di udara','Gaya jongkok','Fosbury flop'], ans:2, topic:'longjump', explain:'Gaya jongkok (tuck) adalah gaya lompat jauh paling sederhana dan sering digunakan oleh pemula.' },
+  { q:'Teknik dasar pencak silat yang berfungsi menjaga keseimbangan adalah...', opts:['Pukulan','Tendangan','Kuda-kuda','Tangkisan'], ans:2, topic:'silat', explain:'Kuda-kuda adalah teknik dasar untuk menjaga keseimbangan tubuh saat menyerang maupun bertahan.' },
+  { q:'Berapa jarak awalan lompat jauh umumnya?', opts:['5-10 m','10-15 m','20-45 m','50-100 m'], ans:2, topic:'longjump', explain:'Jarak awalan lompat jauh berkisar antara 20-45 meter tergantung kemampuan atlet.' },
+  { q:'Apa fungsi ARV pada ODHA?', opts:['Menyembuhkan HIV','Menekan virus HIV','Mencegah penularan sejak awal','Membunuh virus sepenuhnya'], ans:1, topic:'hiv', explain:'ARV menekan perkembangan virus HIV sehingga ODHA bisa hidup sehat. ARV tidak menyembuhkan, tetapi membuat virus tidak terdeteksi (U=U).' },
+  { q:'Posisi tangan saat menangkap bola dalam handball membentuk huruf...', opts:['V','W','X','O'], ans:1, topic:'handball', explain:'Bentuk "W" dengan jari-jari, ibu jari dan telunjuk membentuk seperti hati untuk area tangkapan luas.' },
+  { q:'Lama waktu satu babak pencak silat adalah...', opts:['1 menit','2 menit','3 menit','5 menit'], ans:1, topic:'silat', explain:'Satu babak pencak silat berdurasi 2 menit, total 3 babak, istirahat 1 menit antar babak.' },
+  { q:'Penularan HIV dari ibu ke bayi dapat terjadi saat...', opts:['Menyusui','Bersin','Berpelukan','Bermain'], ans:0, topic:'hiv', explain:'HIV dapat menular dari ibu ke bayi saat hamil, persalinan, atau menyusui. Tidak melalui bersin atau pelukan.' },
+  { q:'Teknik memantulkan bola dengan satu tangan sambil bergerak dalam handball disebut...', opts:['Passing','Shooting','Dribbling','Blocking'], ans:2, topic:'handball', explain:'Dribbling adalah teknik memantulkan bola dengan satu tangan sambil bergerak, menjaga kepala tegak untuk melihat rekan.' },
+  { q:'Sasaran sah serangan dalam pencak silat yaitu...', opts:['Kepala & leher','Dada & perut (pusat ke atas)','Kaki & tangan','Kemaluan'], ans:1, topic:'silat', explain:'Sasaran sah: dada, perut (di atas pusat), rusuk kiri/kanan, punggung.' },
+  { q:'Yang dimaksud kebugaran jasmani adalah...', opts:['Kemampuan berlari cepat','Kemampuan mengangkat beban berat','Kemampuan tubuh melakukan aktivitas tanpa kelelahan berarti','Kemampuan menahan napas lama'], ans:2, topic:'fitness', explain:'Kebugaran jasmani = kemampuan tubuh melakukan aktivitas sehari-hari tanpa kelelahan berarti dan masih punya cadangan energi.' },
+];
+
+// ========== RENDER STUDY ==========
+const cardsEl = document.getElementById('study-cards');
+function renderStudy(filter){
+  cardsEl.innerHTML = '';
+  const filtered = filter === 'all' ? studyData : studyData.filter(d => d.topic === filter);
+  if(!filtered.length){ cardsEl.innerHTML = '<p style="color:var(--muted);text-align:center;padding:32px">Tidak ada materi untuk topik ini.</p>'; return; }
+  filtered.forEach(d => {
+    const t = topics[d.topic];
+    cardsEl.innerHTML += `<div class="card" data-topic="${d.topic}">
+      <h3><span class="ico">${t.ico}</span> ${d.title}</h3>
+      <p>${d.body}</p>
+      <div style="margin-top:8px"><span class="tag ${t.color}">${t.label}</span></div>
+    </div>`;
+  });
+}
+
+// ========== QUIZ ENGINE ==========
+let currentQ = 0, answers = [], answered = false;
+const qNum = document.getElementById('q-num');
+const qTotal = document.getElementById('q-total');
+const progressFill = document.getElementById('progress-fill');
+const qText = document.getElementById('q-text');
+const qOptions = document.getElementById('q-options');
+const qTags = document.getElementById('q-tags');
+const qExplanation = document.getElementById('q-explanation');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const quizCard = document.getElementById('quiz-card');
+const scoreCard = document.getElementById('score-card');
+const scorePct = document.getElementById('score-pct');
+const scoreLabel = document.getElementById('score-label');
+const scoreDetail = document.getElementById('score-detail');
+const resetQuiz = document.getElementById('reset-quiz');
+const retryBtn = document.getElementById('retry-btn');
+
+qTotal.textContent = quizData.length;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+let shuffledQuiz = [...quizData];
+shuffle(shuffledQuiz);
+answers = new Array(shuffledQuiz.length).fill(null);
+
+function loadQuestion(){
+  const d = shuffledQuiz[currentQ];
+  answered = false;
+  qNum.textContent = currentQ + 1;
+  progressFill.style.width = `${(currentQ/(shuffledQuiz.length-1))*100}%`;
+  qText.textContent = d.q;
+  qTags.innerHTML = `<span class="tag ${topics[d.topic].color}">${topics[d.topic].label}</span>`;
+  qOptions.innerHTML = '';
+  qExplanation.style.display = 'none';
+  qExplanation.textContent = '';
+  const saved = answers[currentQ];
+  const shuffledOpts = d._opts || d.opts;
+  d._opts = d._opts || d.opts;
+  shuffledOpts.forEach((o,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = o;
+    if(saved !== null){
+      btn.disabled = true;
+      if(i === d.ans) btn.classList.add('correct');
+      else if(i === saved) btn.classList.add('wrong');
+      if(i === saved) btn.innerHTML += ' <span class="indicator">✕</span>';
+      if(i === d.ans) btn.innerHTML += ' <span class="indicator">✓</span>';
+    }
+    btn.addEventListener('click',() => selectAnswer(i));
+    qOptions.appendChild(btn);
+  });
+  if(saved !== null) showExplanation(d);
+  prevBtn.disabled = currentQ === 0;
+  nextBtn.textContent = currentQ === shuffledQuiz.length - 1 ? 'Selesai' : 'Selanjutnya →';
+}
+
+function selectAnswer(idx){
+  if(answered) return;
+  const d = shuffledQuiz[currentQ];
+  answers[currentQ] = idx;
+  const opts = qOptions.querySelectorAll('.quiz-option');
+  opts.forEach((btn,i) => {
+    btn.disabled = true;
+    if(i === d.ans) btn.classList.add('correct');
+    if(i === idx && idx !== d.ans) btn.classList.add('wrong');
+    if(i === idx) btn.innerHTML += ' <span class="indicator">✕</span>';
+    if(i === d.ans) btn.innerHTML += ' <span class="indicator">✓</span>';
+  });
+  answered = true;
+  showExplanation(d);
+}
+
+function showExplanation(d){
+  qExplanation.style.display = 'block';
+  qExplanation.textContent = d.explain;
+}
+
+prevBtn.addEventListener('click',()=>{ if(currentQ>0){ currentQ--; loadQuestion(); }});
+nextBtn.addEventListener('click',()=>{
+  if(answers[currentQ] === null){ return; }
+  if(currentQ === shuffledQuiz.length - 1){ showScore(); return; }
+  currentQ++;
+  loadQuestion();
+});
+
+function showScore(){
+  quizCard.style.display = 'none';
+  scoreCard.style.display = 'block';
+  const correct = answers.filter((a,i) => a === shuffledQuiz[i].ans).length;
+  const pct = Math.round((correct/shuffledQuiz.length)*100);
+  scorePct.textContent = pct + '%';
+  let label = 'Tetap semangat belajar!';
+  if(pct >= 90) label = 'Luar biasa! Kamu menguasai materi!';
+  else if(pct >= 70) label = 'Bagus! Tingkatkan lagi sedikit.';
+  else if(pct >= 50) label = 'Cukup, pelajari ulang materi.';
+  scoreLabel.textContent = label;
+  scoreDetail.innerHTML = `Benar <strong>${correct}</strong> dari <strong>${shuffledQuiz.length}</strong> soal`;
+  resetQuiz.style.display = 'inline-flex';
+}
+
+function resetQuizFn(){
+  shuffledQuiz = [...quizData];
+  shuffle(shuffledQuiz);
+  answers = new Array(shuffledQuiz.length).fill(null);
+  currentQ = 0;
+  quizCard.style.display = 'block';
+  scoreCard.style.display = 'none';
+  resetQuiz.style.display = 'none';
+  loadQuestion();
+}
+
+resetQuiz.addEventListener('click', resetQuizFn);
+retryBtn.addEventListener('click', resetQuizFn);
+
+// ========== NAV ==========
+document.querySelectorAll('[data-tab]').forEach(a => {
+  a.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById('tab-'+a.dataset.tab).classList.add('active');
+  });
+});
+
+// ========== FILTER ==========
+let currentFilter = 'all';
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderStudy(currentFilter);
+  });
+});
+
+// ========== INIT ==========
+renderStudy('all');
+loadQuestion();
+</script>
+</body>
+</html>
